@@ -34,6 +34,20 @@ test("all registered animation outputs match the frozen old-commit oracle", asyn
   const prior = structuredClone(actual);
   prior.catalogIds = prior.catalogIds.filter(id => !additions.includes(id));
   for (const id of additions) delete prior.presets[id];
+  // Release-only CDN pin migration. Assert the entire path before normalizing;
+  // the immutable oracle and the media-byte checks above remain unchanged.
+  const oldBase = "https://cdn.jsdelivr.net/npm/retro-horror-door-assets@0.1.0-beta.3/";
+  const newBase = "https://cdn.jsdelivr.net/npm/retro-horror-door-assets@0.1.0-beta.4/";
+  for (const id of prior.catalogIds.concat(prior.retiredIds)) {
+    for (const field of ["frontTextureUrl", "edgeTextureUrl", "backTextureUrl", "handleModelUrl", "soundUrl"]) {
+      const before = expected.presets[id].preset[field];
+      if (typeof before === "string" && before.startsWith(oldBase)) {
+        const preset = prior.presets[id].preset as unknown as Record<string, unknown>;
+        assert.equal(preset[field], newBase + before.slice(oldBase.length), `${id}.${field}: release must preserve media path`);
+        preset[field] = before;
+      }
+    }
+  }
   const failures = differences(expected, prior);
   const report = path.join(repositoryRoot, "packages/door-lib/test-results/animation-numeric/timeline-diff.json");
   if (failures.length) {
