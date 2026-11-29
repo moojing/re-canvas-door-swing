@@ -24,8 +24,8 @@ for (const leave of [false, true]) {
     assert.equal(leaf(micro), leaf(hold));
     assert.equal(leaf(passage), 1);
     assert.ok(at(0).cameraPosition[2] > at(1600).cameraPosition[2]);
-    assert.deepEqual(at(1600).cameraPosition, at(passage).cameraPosition);
-    assert.ok(at(config.duration).cameraPosition[2] < at(passage).cameraPosition[2]);
+    at(1600).cameraPosition.forEach((v, i) => assert.ok(Math.abs(v - at(hold).cameraPosition[i]) < 1e-10));
+    assert.ok(at(hold + 200).cameraPosition[2] < at(hold).cameraPosition[2]);
     for (let ms = 0; ms <= config.duration; ms += 40) {
       assert.equal(leave ? at(ms).rightDoorAngle : at(ms).doorAngle, 0);
       assert.equal(leave ? at(ms).rightHandleAngle : at(ms).handleAngle, 0);

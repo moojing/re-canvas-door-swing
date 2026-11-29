@@ -586,44 +586,54 @@ export const centerSplitSlide1996Profile: EraAnimationProfile = {
 
 // GIF-derived approach/hold fits; quarter-turn directions are user-confirmed.
 export const rightInwardDoublePass1999Profile: EraAnimationProfile = {
-  durationMs: 4960,
+  durationMs: 4480,
   events: [event("start", "Approach", 0), event("approach-end", "Closed wait", 1600),
     event("handle-start", "Quarter turn", 2400), event("opening-start", "Opening starts", 2720),
     event("slight-open", "Micro opening", 2960), event("hold-end", "Opening resumes", 3280),
-    event("passage", "Fully open / advance", 4000), event("fade-start", "Fade", 4640), event("end", "End", 4960)],
-  doorAngle: [at(0, 0), at(4960, 0)],
-  rightDoorAngle: [at(0, 0), at(2720, 0), at(2960, 4 / 90), { ...at(3280, 4 / 90), easing: "ease-in-out" }, at(4000, 1), at(4960, 1)],
-  handleAngle: [at(0, 0), at(4960, 0)],
-  rightHandleAngle: [at(0, 0), at(2400, 0), at(2720, radians(90)), at(4960, radians(90))],
+    event("passage", "Fully open", 4000), event("fade-start", "Fade", 4320), event("end", "End", 4480)],
+  doorAngle: [at(0, 0), at(4480, 0)],
+  rightDoorAngle: [at(0, 0), at(2720, 0), at(2960, 4 / 90), { ...at(3280, 4 / 90), easing: "ease-in-out" }, at(4000, 1), at(4480, 1)],
+  handleAngle: [at(0, 0), at(4480, 0)],
+  rightHandleAngle: [at(0, 0), at(2400, 0), at(2720, radians(90)), at(4480, radians(90))],
+  // Fixed orientation: user confirms no camera rotation or lateral movement.
+  // Only forward depth changes; retain approach and the micro-open camera hold.
   cameraPath: {
-    position: [{ ...framedCamera(0, 6.4, 0.3), easing: "ease-in-out" }, framedCamera(1600, 4.2, 0.3),
-      { ...framedCamera(4000, 4.2, 0.3), easing: "ease-in" }, framedCamera(4960, 0.6, 0.3, 1.4)],
-    target: [{ atMs: 0, value: [0, 0.3, 0] }, { atMs: 4000, value: [0, 0.3, 0], easing: "ease-in" },
-      { atMs: 4960, value: [1.4, 0.3, -4] }],
+    position: [framedCamera(0, 6.302, 0.689),
+      { ...framedCamera(200, 6.302, 0.689), easing: "ease-in-out" },
+      framedCamera(1600, 4.78, 0.689),
+      { ...framedCamera(3280, 4.78, 0.689), easing: "ease-in-progressive" },
+      framedCamera(4480, 0.6, 0.689)],
+    target: [{ atMs: 0, value: [0, 0.689, -4] },
+      { atMs: 4480, value: [0, 0.689, -4] }],
   },
-  fadeOut: [at(0, 0), at(4640, 0), at(4960, 1)],
-  soundStartMs: 2720, soundEndMs: 4640,
+  fadeOut: [at(0, 0), at(4320, 0), at(4480, 1)],
+  soundStartMs: 2720, soundEndMs: 4320,
   soundSourceStartProgress: 0.06, soundSourceEndProgress: 0.36,
 };
 
 export const leftOutwardDoublePass1999Profile: EraAnimationProfile = {
-  durationMs: 5440,
+  durationMs: 4880,
   events: [event("start", "Approach", 0), event("approach-end", "Closed wait", 1600),
     event("handle-start", "Quarter turn", 2560), event("opening-start", "Opening starts", 2880),
     event("slight-open", "Micro opening", 3120), event("hold-end", "Opening resumes", 3440),
-    event("passage", "Fully open / advance", 4320), event("fade-start", "Fade", 5120), event("end", "End", 5440)],
-  doorAngle: [at(0, 0), at(2880, 0), at(3120, 4 / 90), { ...at(3440, 4 / 90), easing: "ease-in-out" }, at(4320, 1), at(5440, 1)],
-  rightDoorAngle: [at(0, 0), at(5440, 0)],
-  handleAngle: [at(0, 0), at(2560, 0), at(2880, radians(90)), at(5440, radians(90))],
-  rightHandleAngle: [at(0, 0), at(5440, 0)],
+    event("passage", "Fully open", 4320), event("fade-start", "Fade", 4720), event("end", "End", 4880)],
+  doorAngle: [at(0, 0), at(2880, 0), at(3120, 4 / 90), { ...at(3440, 4 / 90), easing: "ease-in-out" }, at(4320, 1), at(4880, 1)],
+  rightDoorAngle: [at(0, 0), at(4880, 0)],
+  handleAngle: [at(0, 0), at(2560, 0), at(2880, radians(90)), at(4880, radians(90))],
+  rightHandleAngle: [at(0, 0), at(4880, 0)],
+  // Fixed orientation: user confirms no camera rotation or lateral movement.
+  // Only forward depth changes; retain approach and the micro-open camera hold.
   cameraPath: {
-    position: [{ ...framedCamera(0, 6.4, 0.3), easing: "ease-in-out" }, framedCamera(1600, 4.2, 0.3),
-      { ...framedCamera(4320, 4.2, 0.3), easing: "ease-in" }, framedCamera(5440, 0.6, 0.3, -1.4)],
-    target: [{ atMs: 0, value: [0, 0.3, 0] }, { atMs: 4320, value: [0, 0.3, 0], easing: "ease-in" },
-      { atMs: 5440, value: [-1.4, 0.3, -4] }],
+    position: [framedCamera(0, 6.302, 0.689),
+      { ...framedCamera(200, 6.302, 0.689), easing: "ease-in-out" },
+      framedCamera(1600, 4.63, 0.689),
+      { ...framedCamera(3440, 4.63, 0.689), easing: "ease-in-progressive" },
+      framedCamera(4880, 0.6, 0.689)],
+    target: [{ atMs: 0, value: [0, 0.689, -4] },
+      { atMs: 4880, value: [0, 0.689, -4] }],
   },
-  fadeOut: [at(0, 0), at(5120, 0), at(5440, 1)],
-  soundStartMs: 2880, soundEndMs: 5120,
+  fadeOut: [at(0, 0), at(4720, 0), at(4880, 1)],
+  soundStartMs: 2880, soundEndMs: 4720,
   soundSourceStartProgress: 0.06, soundSourceEndProgress: 0.36,
 };
 

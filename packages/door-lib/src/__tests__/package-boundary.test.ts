@@ -340,12 +340,12 @@ describe("package boundary", () => {
     assert.match(source, /face: "back"/);
     assert.match(
       source,
-      /const handleEdgeInset = this\.compactWindowLayout\s*\? width \* 0\.04\s*: KNOB_HANDLE_EDGE_INSET/
+      /const handleEdgeInset = this\.compactWindowLayout\s*\? width \* 0\.04\s*: this\.clocktower \? width \* 0\.09 : KNOB_HANDLE_EDGE_INSET/
     );
     assert.match(source, /Math\.sign\(handleX\) \*\s*\(width - handleEdgeInset\)/);
     assert.match(
       source,
-      /handleGroup\.position\.set\(\s*resolvedHandleX,\s*this\.clocktower \? -0\.5 : -0\.02,\s*face === "front" \? DOOR_DEPTH \+ DOOR_SURFACE_OFFSET : -DOOR_SURFACE_OFFSET\s*\)/
+      /handleGroup\.position\.set\(\s*resolvedHandleX,\s*this\.clocktower \? 0 : -0\.02,\s*face === "front" \? DOOR_DEPTH \+ DOOR_SURFACE_OFFSET : -DOOR_SURFACE_OFFSET\s*\)/
     );
     assert.match(source, /if \(face === "back"\) handleGroup\.rotation\.y = Math\.PI/);
   });

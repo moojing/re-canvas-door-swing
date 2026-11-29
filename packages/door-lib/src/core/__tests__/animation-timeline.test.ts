@@ -54,3 +54,21 @@ describe("absolute animation tracks", () => {
     assert.equal(warpTime(1500, oldAnchors, newAnchors), 1500);
   });
 });
+
+describe("progressive forward acceleration", () => {
+  it("starts gently, keeps accelerating and leaves the following segment linear", () => {
+    const track = [{ atMs: 0, value: 0, easing: "ease-in-progressive" as const },
+      { atMs: 1000, value: 1 }, { atMs: 2000, value: 2 }];
+    assert.equal(sampleTrack(track, 2000, 0), 0);
+    assert.ok(sampleTrack(track, 2000, 500) > 0.25);
+    assert.ok(sampleTrack(track, 2000, 500) < 0.35);
+    assert.equal(sampleTrack(track, 2000, 1000), 1);
+    assert.equal(sampleTrack(track, 2000, 1500), 1.5);
+    let previous = 0;
+    for (let ms = 40; ms <= 1000; ms += 40) {
+      const advance = sampleTrack(track, 2000, ms) - sampleTrack(track, 2000, ms - 40);
+      assert.ok(advance > previous);
+      previous = advance;
+    }
+  });
+});

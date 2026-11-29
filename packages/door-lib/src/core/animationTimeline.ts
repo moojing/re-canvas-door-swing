@@ -1,7 +1,7 @@
 import type { Vector3Tuple } from "./types.ts";
 
 export type TimelineValue = number | Vector3Tuple;
-export type TimelineEasing = "linear" | "ease-in" | "ease-in-cubic" | "ease-out" | "ease-in-out";
+export type TimelineEasing = "linear" | "ease-in" | "ease-in-cubic" | "ease-in-progressive" | "ease-out" | "ease-in-out";
 
 export interface TimelineKeyframe<T extends TimelineValue> {
   atMs: number;
@@ -42,6 +42,9 @@ export const validateTrack = <T extends TimelineValue>(
 const ease = (value: number, easing: TimelineEasing = "linear") => {
   if (easing === "ease-in") return value * value;
   if (easing === "ease-in-cubic") return value * value * value;
+  // Boost early departure while retaining a stronger accelerating finish.
+  // The bump vanishes at both endpoints and preserves zero initial velocity.
+  if (easing === "ease-in-progressive") return value * value * (1 + 0.56 * (1 - value) ** 2);
   if (easing === "ease-out") return value * (2 - value);
   if (easing === "ease-in-out") {
     return value < 0.5 ? 2 * value * value : 1 - 2 * (1 - value) ** 2;

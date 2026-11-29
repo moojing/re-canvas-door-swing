@@ -54,15 +54,15 @@ passage 前突然解除補償造成的縮放反轉／雙門衝刺。未修改 pr
 
 | 範圍 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原選單已合併 main | 9 / 35 | 含 [PR #89](https://github.com/moojing/re-canvas-door-swing/pull/89) 紅木門；Enter／Leave 只算一支。本表以該 PR 合併至 main 為生效點。 |
-| 已合併／待發布 | 1 / 35 | 紅木門素材與 library 尚待發布；其餘既有8支已發布。 |
+| 原選單已合併 main | 10 / 35 | 紅木門 PR #89、時鐘塔 PR #91 已合併；Enter／Leave只算一支。 |
+| 已合併／待發布 | 2 / 35 | 紅木門與時鐘塔素材及library尚待首次發布；既有8支已發布。 |
 | 原選單已發布 beta | 8 / 35 | library0.2.0-beta.5/assets0.1.0-beta.3；套件與CDN已驗證，網站更新由 [PR #76](https://github.com/moojing/re-canvas-door-swing/pull/76) 交付。 |
-| 尚待實作 | 26 | 35支扣除9支已合併；時鐘塔仍待實作。 |
+| 尚待實作 | 25 | 35支扣除10支已合併。 |
 | 選單外相容性 preset | 1 支門 | 黃色 A02 S5 已退出 catalog／random，舊 ID 保留；不取代 S9。 |
 
 「已合併」表示 main 已有該影片對應的完整 preset、runtime 素材與 renderer 支援，
 不代表所有正反向穿越均已精確校準，或現有音效是原片音軌。
-目前 catalog 的12個 presets 包含8支基礎門與4個 Leave 變體；原選單為8支已合併，8支均已發布。Leave 不增加來源數。
+目前 catalog 的16個 presets 包含10支基礎門與6個 Leave 變體；原選單10支已合併，其中8支已發布。Leave 不增加來源數。
 第05支由 [PR #65](https://github.com/moojing/re-canvas-door-swing/pull/65) 合併；第24支由 [PR #66](https://github.com/moojing/re-canvas-door-swing/pull/66) 合併。新版已發布 npm beta；網站部署見 PR #69。
 本表不將分類 ticket 的 Done／In Progress 直接套到分類內所有影片。
 
@@ -88,7 +88,7 @@ passage 前突然解除補償造成的縮放反轉／雙門衝刺。未修改 pr
 | 16 | `1-3/a04/a04-s1圓環把手.mp4` | [#36](https://github.com/moojing/re-canvas-door-swing/issues/36) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 17 | `1-1/b02/b02-s3方塊門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎已發布；新版鏡頭／黑幕校準已合併／未發布 | `biohazard-1996-b02-blue-panel-double-door` | [PR #77](https://github.com/moojing/re-canvas-door-swing/pull/77)減少末尾突進：微開同步停頓後前推約1秒，另加1.2秒黑幕尾段（總長6.9秒）；PR #77已合併；新版未發布，線上beta.5仍為舊曲線。其他來源／方向QA見 #58。 2026-10-24構圖及僅左把手轉動修正交付見 [PR #79](https://github.com/moojing/re-canvas-door-swing/pull/79)；套件尚未發布，詳見最新校準紀錄。 |
 | 18 | `1-2/b04/b04-s2下通風紅木門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 已合併／未發布 | `biohazard-1998-b04-redwood-louver-door` / `-leave` | [PR #89](https://github.com/moojing/re-canvas-door-swing/pull/89)：微推／微拉、短停、全開後前進；GIF擬合與使用者確認。新素材／library發布及原音精細QA待做；已核對 merge commit `34aaad5`。 |
-| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 本機實作／使用者已視覺批准；[PR #91](https://github.com/moojing/re-canvas-door-swing/pull/91) 交付／未發布 | `biohazard-1999-b03-clocktower-door`、`…-leave` | 右旋鈕逆時鐘90°後內推；左旋鈕順時鐘90°後外拉；另一扇保持靜止。2026-11-20 使用者批准目前 Enter／Leave：深紅褐底、暗灰褐雙瓣／分枝雕花；窄長菱形高約寬兩倍、每片門約橫向四格。CLI已登入；[圖庫PR #13](https://github.com/moojing/re-door-gallery/pull/13)已合併；本來源的合併狀態以PR #91為準。 |
+| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎實作已由 PR #91 合併／未發布；門把及直線加速運鏡修正待本次PR交付 | `biohazard-1999-b03-clocktower-door`、`…-leave` | 垂直置中門把、9%中縫距離及窄橢圓比例；鏡頭固定朝向、隨開門前進，末段0.48／0.56秒且持續加速。保留主線貼圖；套件發布另追蹤。 |
 | 20 | `1-1/b03/b03-s1 曲線門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 21 | `1-3/b02/b02-s1窗木門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 22 | `1-1/b04/b04-s2 田字門.mp4` | [#39](https://github.com/moojing/re-canvas-door-swing/issues/39) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
@@ -301,3 +301,14 @@ Redwood Enter/Leave is rebased onto main including #86–#88. The remote author 
 已整合最新main `34aaad5`，保留PR #89紅木門及PR #88貼圖生命週期修正。時鐘塔分支已推送，使用者已批准四格寬長菱形外觀及兩段動作；待PR審查／合併，未發布。前述CLI登入阻擋已解除；歷史8/35計數由紅木門合併後的9/35已合併、8/35已發布、26待實作取代。時鐘塔合併後才增加一支來源，Leave不另計。
 
 時鐘塔交付PR：[#91](https://github.com/moojing/re-canvas-door-swing/pull/91)；兩扇門仍同屬分類票[#37](https://github.com/moojing/re-canvas-door-swing/issues/37)，沒有另拆實作票。圖庫筆記已由[PR #13](https://github.com/moojing/re-door-gallery/pull/13)合併為`51ea6e4`。Project API因CLI缺少`read:project`／`project` scope無法驗證或修改，不宣稱看板已同步。
+
+## 2026-11-29 — clocktower camera and hardware follow-up
+
+Follow-up on merged PR #91: vertically centered smaller/narrower hardware on both
+faces; fixed camera orientation and straight forward movement overlapping opening;
+stronger speed increase after84% and half-length post-full-open advance. Current
+texture, leaf/knob opening phases and other presets are retained. See the latest
+calibration section for fitted values and source limits. Delivery follows this
+PR's platform state; not npm-published, no new selected source. Totals remain
+10/35 merged,8/35 published,2awaiting first publication,25not implemented.
+#37/#58/#63 and Project retain release/wider-scope status. Existing stash is untouched.

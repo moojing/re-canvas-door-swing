@@ -599,7 +599,7 @@ export class VanillaDoorScene {
     // centered 4% from the leaf edge rather than on the recessed-panel seam.
     const handleEdgeInset = this.compactWindowLayout
       ? width * 0.04
-      : KNOB_HANDLE_EDGE_INSET;
+      : this.clocktower ? width * 0.09 : KNOB_HANDLE_EDGE_INSET;
     const resolvedHandleX =
       handleProfileId === "knob-round" || this.rectangularKnobPlate
         ? Math.sign(handleX) *
@@ -607,12 +607,14 @@ export class VanillaDoorScene {
         : handleX;
     handleGroup.position.set(
       resolvedHandleX,
-      this.clocktower ? -0.5 : -0.02,
+      this.clocktower ? 0 : -0.02,
       face === "front" ? DOOR_DEPTH + DOOR_SURFACE_OFFSET : -DOOR_SURFACE_OFFSET
     );
     if (face === "back") handleGroup.rotation.y = Math.PI;
     // Scale the complete accessory, including imported and fallback geometry.
     if (this.compactWindowLayout) handleGroup.scale.setScalar(0.7);
+    // Source hardware is a narrow oval, not the imported model's broad rosette.
+    if (this.clocktower) handleGroup.scale.set(0.53, 0.65, 0.7);
     if (this.rectangularKnobPlate && handleProfileId === "lever-l") handleGroup.scale.setScalar(0.85);
     if (this.rectangularKnobPlate) {
       const plate = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.55, 0.025), this.handleMaterial);
