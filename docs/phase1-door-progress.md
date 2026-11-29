@@ -88,7 +88,7 @@ passage 前突然解除補償造成的縮放反轉／雙門衝刺。未修改 pr
 | 16 | `1-3/a04/a04-s1圓環把手.mp4` | [#36](https://github.com/moojing/re-canvas-door-swing/issues/36) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 17 | `1-1/b02/b02-s3方塊門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎已發布；新版鏡頭／黑幕校準已合併／未發布 | `biohazard-1996-b02-blue-panel-double-door` | [PR #77](https://github.com/moojing/re-canvas-door-swing/pull/77)減少末尾突進：微開同步停頓後前推約1秒，另加1.2秒黑幕尾段（總長6.9秒）；PR #77已合併；新版未發布，線上beta.5仍為舊曲線。其他來源／方向QA見 #58。 2026-10-24構圖及僅左把手轉動修正交付見 [PR #79](https://github.com/moojing/re-canvas-door-swing/pull/79)；套件尚未發布，詳見最新校準紀錄。 |
 | 18 | `1-2/b04/b04-s2下通風紅木門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 已合併／未發布 | `biohazard-1998-b04-redwood-louver-door` / `-leave` | [PR #89](https://github.com/moojing/re-canvas-door-swing/pull/89)：微推／微拉、短停、全開後前進；GIF擬合與使用者確認。新素材／library發布及原音精細QA待做；已核對 merge commit `34aaad5`。 |
-| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎實作已由 PR #91 合併／未發布；門把及直線加速運鏡修正待本次PR交付 | `biohazard-1999-b03-clocktower-door`、`…-leave` | 垂直置中門把、9%中縫距離及窄橢圓比例；鏡頭固定朝向、隨開門前進，末段0.48／0.56秒且持續加速。保留主線貼圖；套件發布另追蹤。 |
+| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎實作已由 PR #91 合併／未發布；門把及直線加速運鏡修正見 [PR #93](https://github.com/moojing/re-canvas-door-swing/pull/93) | `biohazard-1999-b03-clocktower-door`、`…-leave` | 垂直置中門把、9%中縫距離及窄橢圓比例；鏡頭固定朝向、隨開門前進，末段0.48／0.56秒且持續加速。保留主線貼圖；套件發布另追蹤。 |
 | 20 | `1-1/b03/b03-s1 曲線門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 21 | `1-3/b02/b02-s1窗木門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 22 | `1-1/b04/b04-s2 田字門.mp4` | [#39](https://github.com/moojing/re-canvas-door-swing/issues/39) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
@@ -309,6 +309,6 @@ faces; fixed camera orientation and straight forward movement overlapping openin
 stronger speed increase after84% and half-length post-full-open advance. Current
 texture, leaf/knob opening phases and other presets are retained. See the latest
 calibration section for fitted values and source limits. Delivery follows this
-PR's platform state; not npm-published, no new selected source. Totals remain
+[PR #93](https://github.com/moojing/re-canvas-door-swing/pull/93) platform state; not npm-published, no new selected source. Totals remain
 10/35 merged,8/35 published,2awaiting first publication,25not implemented.
 #37/#58/#63 and Project retain release/wider-scope status. Existing stash is untouched.

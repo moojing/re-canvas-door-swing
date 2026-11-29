@@ -885,15 +885,23 @@ Old numeric/visual oracles are preserved.
 
 Evidence: local original1280×800 MP4 and tracked gallery GIF, plus explicit user
 corrections. Source observations belong to gallery `docs/door-animation-reference.md`, delivered
-through [gallery PR #14](https://github.com/moojing/re-door-gallery/pull/14).
+through [gallery PR #14](https://github.com/moojing/re-door-gallery/pull/14),
+merged as `c24748e702ea0ee582e5a2afffa0d5e15229f56a`.
 Fitted coordinates and user-requested centering/acceleration are not recovered game
 parameters or a claim of frame-perfect fidelity. A displaced2D seam does not prove
 camera yaw/truck; that unsupported candidate was removed. No generated texture
 variants, source frames, MP4 or classification metadata ship in this change.
 
-Delivery is through the follow-up PR; its platform state is authoritative for merge.
+Delivery is through [PR #93](https://github.com/moojing/re-canvas-door-swing/pull/93);
+its platform state is authoritative for merge.
 No npm publication is included. The public Pages build stays on registry beta.5
 until a separate release/pin update. Source totals remain10/35 merged,8/35 published,
 2awaiting first publication; #37/#58/#63 remain open for release/wider scope.
 
 Runtime review image: [opening with centered hardware](images/clocktower-centered-advance-2026-11-29.png).
+
+Fresh checks:165core＋2local-assets＋2renderer geometry＋4frozen numeric,16package,
+lint/build and43visual/assets pass. Existing3lint/bundle warnings remain. Full
+functional browser results and exact-head independent review are recorded on PR #93.
+Portable gallery check passes113doors/stills/GIFs with ignored sources absent;
+the original local frame inventory mismatch12332/12428 is unchanged.
