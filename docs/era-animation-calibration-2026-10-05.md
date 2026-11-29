@@ -854,3 +854,54 @@ using the same imported-grip world-axis correction as Leave's counterclockwise
 rotation. Enter's existing35° amount and timing remain; Leave retains180°.
 User approved the two-stage push/pull and forward passage. Ready for branch
 push; this approval does not publish packages or merge/close the category ticket.
+
+
+## 2026-11-29 — clocktower centered hardware and straight accelerating passage
+
+Scope: existing clocktower Enter/Leave presets, sets
+`1999-double-approach-right-inward-pass` and
+`1999-double-approach-left-outward-pass`. Neither is an era fallback.
+User elects to retain the merged texture and existing imported knob model.
+Hardware centers are y0 (user-requested vertical midpoint),9% of leaf width from
+the center seam, with XYZ scale[0.53,0.65,0.7]. Front/back anchors agree.
+Other preset hardware is unchanged.
+
+Both cameras stay at x0,y0.689, looking at constant(0,0.689,-4): no rotation,
+vertical drift or lateral truck. Initial z6.302 holds200ms, approaches to4.78
+Enter/4.63 Leave at1600ms, then holds through the micro-open pause. Forward
+passage starts with resumed opening at3280/3440ms, before full open4000/4320ms.
+Final z0.6 is reached at4480/4880ms. The post-full-open phase is480/560ms,
+half the preceding960/1120ms; fade lasts160ms, beginning4320/4720ms, and the
+sound window ends at fade start. Existing leaf/knob motion, turn direction,
+opening markers and sound source crop are retained.
+
+The reusable `ease-in-progressive` curve is t²*(1+0.56*(1-t)²). It preserves zero
+initial velocity and exact endpoints, increases forward speed throughout, provides
+visible travel during opening, keeps78%-speed about18–30% above the quadratic
+reference and makes99%-speed at least1.8×84%-speed. It is selected only by these
+two sets. Tests cover those properties, constant orientation, half-open overlap,
+shortened tail/fade, actual hardware geometry and unchanged other presets.
+Old numeric/visual oracles are preserved.
+
+Evidence: local original1280×800 MP4 and tracked gallery GIF, plus explicit user
+corrections. Source observations belong to gallery `docs/door-animation-reference.md`, delivered
+through [gallery PR #14](https://github.com/moojing/re-door-gallery/pull/14),
+merged as `c24748e702ea0ee582e5a2afffa0d5e15229f56a`.
+Fitted coordinates and user-requested centering/acceleration are not recovered game
+parameters or a claim of frame-perfect fidelity. A displaced2D seam does not prove
+camera yaw/truck; that unsupported candidate was removed. No generated texture
+variants, source frames, MP4 or classification metadata ship in this change.
+
+Delivery is through [PR #93](https://github.com/moojing/re-canvas-door-swing/pull/93);
+its platform state is authoritative for merge.
+No npm publication is included. The public Pages build stays on registry beta.5
+until a separate release/pin update. Source totals remain10/35 merged,8/35 published,
+2awaiting first publication; #37/#58/#63 remain open for release/wider scope.
+
+Runtime review image: [opening with centered hardware](images/clocktower-centered-advance-2026-11-29.png).
+
+Fresh checks:165core＋2local-assets＋2renderer geometry＋4frozen numeric,16package,
+lint/build and43visual/assets pass. Existing3lint/bundle warnings remain. Full
+functional browser results and exact-head independent review are recorded on PR #93.
+Portable gallery check passes113doors/stills/GIFs with ignored sources absent;
+the original local frame inventory mismatch12332/12428 is unchanged.

@@ -27,10 +27,11 @@
     "dev": "npm run build -- --watch",
     "lint": "tsc --noEmit",
     "test": "npm run test:core",
-    "test:core": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./src/__tests__/asset-loader.mjs --test src/core/__tests__/*.test.ts src/__tests__/handleModel.test.ts && npm run test:local-assets",
+    "test:core": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./src/__tests__/asset-loader.mjs --test src/core/__tests__/*.test.ts src/__tests__/handleModel.test.ts && npm run test:local-assets && npm run test:renderer",
     "test:package": "npm run build && node --disable-warning=ExperimentalWarning --experimental-strip-types --test src/__tests__/package-boundary.test.ts",
     "test:browser": "npm run build && playwright test --config tests/browser/playwright.config.ts",
     "prepack": "npm run build",
+    "test:renderer": "node --disable-warning=ExperimentalWarning --experimental-transform-types --import ./src/__tests__/asset-loader.mjs --test tests/renderer/*.test.ts",
     "test:local-assets": "node --conditions=door-local --experimental-strip-types --import ./src/__tests__/asset-loader.mjs --test src/__tests__/local-assets.test.ts"
   },
   "peerDependencies": {
