@@ -7,7 +7,7 @@
 
 ## 目前進度
 
-2026-11-29 發布候選：紅木門與時鐘塔（#37）的 Enter／Leave，包含 PR #93 門把及運鏡修正，準備以 assets `0.1.0-beta.4`／library `0.2.0-beta.6` 發布。npm 登入與實際發布驗證仍待完成；尚不增加已發布來源數，#37 保持開啟。部署版本 pin 只會在 registry 與 CDN 驗證成功後合併。
+2026-12-04：紅木門與時鐘塔 Enter／Leave（#37）已發布 assets `0.1.0-beta.4`／library `0.2.0-beta.6`，包含 PR #93 門把與運鏡修正。19 個 CDN 素材 HTTP／CORS／SHA256 通過，registry tarball SHA1 與候選一致；latest 不變。網站版本 pin 由 [PR #94](https://github.com/moojing/re-canvas-door-swing/pull/94) 交付，部署成功及 Project 同步後關閉 #37。下列較早日期段落為歷史驗證紀錄。
 
 本頁以下本機實作段落是當時的驗證紀錄。2026-11-15 Stage1作者工作台、手機構圖覆寫與第一人稱適配補正的正式交付狀態，請以[PR #86](https://github.com/moojing/re-canvas-door-swing/pull/86)為準；未包含npm發布，8／35來源數不變。
 
@@ -57,14 +57,14 @@ passage 前突然解除補償造成的縮放反轉／雙門衝刺。未修改 pr
 | 範圍 | 數量 | 說明 |
 | --- | ---: | --- |
 | 原選單已合併 main | 10 / 35 | 紅木門 PR #89、時鐘塔 PR #91 已合併；Enter／Leave只算一支。 |
-| 已合併／待發布 | 2 / 35 | 紅木門與時鐘塔素材及library尚待首次發布；既有8支已發布。 |
-| 原選單已發布 beta | 8 / 35 | library0.2.0-beta.5/assets0.1.0-beta.3；套件與CDN已驗證，網站更新由 [PR #76](https://github.com/moojing/re-canvas-door-swing/pull/76) 交付。 |
+| 已合併／待發布 | 0 / 35 | 已合併的10支來源均已發布。 |
+| 原選單已發布 beta | 10 / 35 | library0.2.0-beta.6/assets0.1.0-beta.4；套件與CDN已驗證，網站版本pin見 PR #94。 |
 | 尚待實作 | 25 | 35支扣除10支已合併。 |
 | 選單外相容性 preset | 1 支門 | 黃色 A02 S5 已退出 catalog／random，舊 ID 保留；不取代 S9。 |
 
 「已合併」表示 main 已有該影片對應的完整 preset、runtime 素材與 renderer 支援，
 不代表所有正反向穿越均已精確校準，或現有音效是原片音軌。
-目前 catalog 的16個 presets 包含10支基礎門與6個 Leave 變體；原選單10支已合併，其中8支已發布。Leave 不增加來源數。
+目前 catalog 的16個 presets 包含10支基礎門與6個 Leave 變體；原選單10支已合併，10支均已發布。Leave 不增加來源數。
 第05支由 [PR #65](https://github.com/moojing/re-canvas-door-swing/pull/65) 合併；第24支由 [PR #66](https://github.com/moojing/re-canvas-door-swing/pull/66) 合併。新版已發布 npm beta；網站部署見 PR #69。
 本表不將分類 ticket 的 Done／In Progress 直接套到分類內所有影片。
 
@@ -89,8 +89,8 @@ passage 前突然解除補償造成的縮放反轉／雙門衝刺。未修改 pr
 | 15 | `1-2/a11/a11-s1重型水門.mp4` | [#36](https://github.com/moojing/re-canvas-door-swing/issues/36) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 16 | `1-3/a04/a04-s1圓環把手.mp4` | [#36](https://github.com/moojing/re-canvas-door-swing/issues/36) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 17 | `1-1/b02/b02-s3方塊門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎已發布；新版鏡頭／黑幕校準已合併／未發布 | `biohazard-1996-b02-blue-panel-double-door` | [PR #77](https://github.com/moojing/re-canvas-door-swing/pull/77)減少末尾突進：微開同步停頓後前推約1秒，另加1.2秒黑幕尾段（總長6.9秒）；PR #77已合併；新版未發布，線上beta.5仍為舊曲線。其他來源／方向QA見 #58。 2026-10-24構圖及僅左把手轉動修正交付見 [PR #79](https://github.com/moojing/re-canvas-door-swing/pull/79)；套件尚未發布，詳見最新校準紀錄。 |
-| 18 | `1-2/b04/b04-s2下通風紅木門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 已合併／未發布 | `biohazard-1998-b04-redwood-louver-door` / `-leave` | [PR #89](https://github.com/moojing/re-canvas-door-swing/pull/89)：微推／微拉、短停、全開後前進；GIF擬合與使用者確認。新素材／library發布及原音精細QA待做；已核對 merge commit `34aaad5`。 |
-| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 基礎實作已由 PR #91 合併／未發布；門把及直線加速運鏡修正見 [PR #93](https://github.com/moojing/re-canvas-door-swing/pull/93) | `biohazard-1999-b03-clocktower-door`、`…-leave` | 垂直置中門把、9%中縫距離及窄橢圓比例；鏡頭固定朝向、隨開門前進，末段0.48／0.56秒且持續加速。保留主線貼圖；套件發布另追蹤。 |
+| 18 | `1-2/b04/b04-s2下通風紅木門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 已合併／beta 已發布 | `biohazard-1998-b04-redwood-louver-door` / `-leave` | assets beta.4／library beta.6 已發布；Enter／Leave與目前素材均包含，時鐘塔含 PR #93 修正。來源／原音精細QA另追蹤 #58。 |
+| 19 | `1-3/b03/b03-s3時鐘塔大門.mp4` | [#37](https://github.com/moojing/re-canvas-door-swing/issues/37) | 已合併／beta 已發布 | `biohazard-1999-b03-clocktower-door`、`…-leave` | assets beta.4／library beta.6 已發布；Enter／Leave與目前素材均包含，時鐘塔含 PR #93 修正。來源／原音精細QA另追蹤 #58。 |
 | 20 | `1-1/b03/b03-s1 曲線門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 21 | `1-3/b02/b02-s1窗木門.mp4` | [#38](https://github.com/moojing/re-canvas-door-swing/issues/38) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
 | 22 | `1-1/b04/b04-s2 田字門.mp4` | [#39](https://github.com/moojing/re-canvas-door-swing/issues/39) | 待實作 | — | 可沿用鉸鏈基礎；新增本片素材與所需硬體／動畫，完成驗證。 |
