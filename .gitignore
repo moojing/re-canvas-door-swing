@@ -44,3 +44,7 @@ __pycache__/
 .agents/
 .superpowers/
 .worktrees/
+
+# Optional, unlicensed local preview assets
+/packages/sample/local-models/
+/packages/sample/public/local-models/

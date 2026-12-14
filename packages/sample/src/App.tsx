@@ -14,6 +14,10 @@ const DevHandleMaterialVerifier = import.meta.env.VITE_DOOR_ASSET_MODE === "cdn"
   ? null
   : lazy(() => import("./pages/DevHandleMaterialVerifier"));
 
+const DevAntiquePullDoor = import.meta.env.DEV && import.meta.env.VITE_DOOR_ASSET_MODE !== "cdn"
+  ? lazy(() => import("./pages/DevAntiquePullDoor"))
+  : null;
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -27,6 +31,7 @@ const App = () => (
           <Route path="/dev" element={<Navigate to="/dev/animations" replace />} />
           <Route path="/dev/animations" element={<DevAnimationList />} />
           <Route path="/dev/animations/:animationId" element={<DevAnimationVerifier />} />
+          {DevAntiquePullDoor && <Route path="/dev/doors/antique-pull" element={<Suspense fallback={null}><DevAntiquePullDoor /></Suspense>} />}
           {DevHandleMaterialVerifier && (
             <Route
               path="/dev/handles/:handleId"

@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import path from "path";
 
 // https://vitejs.dev/config/
@@ -21,6 +21,11 @@ export default defineConfig(({ mode }) => {
   const devPort = /^\d+$/.test(portArgument ?? "") ? portArgument : "5173";
   return {
     base,
+    define: {
+      'import.meta.env.VITE_HAS_LOCAL_PULL': JSON.stringify(
+        existsSync(path.resolve(__dirname, 'local-models/antique-pull-handle.glb')),
+      ),
+    },
     // Preview and calibration/test servers must not overwrite each other's
     // optimized dependency chunks while an existing browser tab is using them.
     cacheDir: path.resolve(__dirname, `node_modules/.vite/${mode}-${devPort}`),

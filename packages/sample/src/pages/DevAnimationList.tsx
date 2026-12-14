@@ -16,6 +16,18 @@ const DevAnimationList = () => (
     <h1 className="mt-3 font-[Georgia,serif] text-4xl text-[#f1e7d6]">
       Animations
     </h1>
+    {import.meta.env.DEV && import.meta.env.VITE_DOOR_ASSET_MODE !== "cdn" && (
+      <section aria-label="本機試作" className="mt-8 border border-[#5f4933]/60 bg-[#0c0907] p-5">
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#c98d48]">本機試作</p>
+        <Link
+          to="/dev/doors/antique-pull"
+          className="mt-3 block font-[Georgia,serif] text-xl text-[#eee2d0] hover:text-[#f0bd78]"
+        >
+          暗紅雕花門 · 做舊黃銅拉把 →
+        </Link>
+        <p className="mt-2 text-sm text-[#aa9f90]">1996 單門開啟 · 可播放、旋轉與檢查正反面</p>
+      </section>
+    )}
     <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {doorAnimationConfigs.map((animation) => {
         const presets = presetsForAnimation(animation.id, catalogPresets(doorEntrancePresets));
